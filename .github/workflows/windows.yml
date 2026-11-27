@@ -1,0 +1,21 @@
+name: Compilar e testar no Windows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt
+      - run: cargo +stable fmt --all --check
+      - run: cargo +stable test --locked
+      - run: cargo +stable build --locked --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadro-leve-windows-x64
+          path: |
+            target/release/quadro-leve.exe
+            README.md
+            LICENSE
+            THIRD-PARTY.html
